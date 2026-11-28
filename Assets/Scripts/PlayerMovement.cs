@@ -8,6 +8,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float maxMultiplier;
     [SerializeField] private float minMultiplier;
+    private float lastYpos;
+    private float currentYpos;
+
     private float multiplier;
 
     [SerializeField] private Rigidbody2D rb;
@@ -24,13 +27,19 @@ public class PlayerMovement : MonoBehaviour
     private float pressStartTime;
     private float holdDuration;
 
+    private void Start()
+    {
+        lastYpos = rb.transform.position.y;
+    }
+
     private void Update()
     {
-       
+       currentYpos = rb.transform.position.y;
     }
 
     private void FixedUpdate()
     {
+        //Handle Move in real time
         if ( IsGrounded() && canJump)
         {
             rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);
@@ -39,16 +48,17 @@ public class PlayerMovement : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext context)
     {
-        if (context.performed && IsGrounded() && canJump)
+        if (context.performed && IsGrounded() && canJump) //hold Space
         {
             pressStartTime = (float)context.startTime;
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             canJump = false;
 
             Debug.Log("press start time: " + pressStartTime);
-            //Debug.Log("hold");
+
+            animator.SetBool("canJump", true);
         }
-        else if (context.canceled && IsGrounded() ) 
+        else if (context.canceled && IsGrounded() ) //release Space
         {
             canJump = true;
             holdDuration = (float)context.time - pressStartTime;
@@ -58,6 +68,16 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * multiplier);
             Debug.Log("long jump");
 
+            animator.SetBool("isJumping", true); //in air
+            
+
+            //set up animation khi fall
+            float deltaY = currentYpos - lastYpos;
+            if ( deltaY < 0)
+            {
+                animator.SetBool("isJumping", false);
+                Debug.Log(deltaY);
+            }
         }
 
     }
@@ -67,25 +87,35 @@ public class PlayerMovement : MonoBehaviour
         //bien nay doc duoc value cua input khi an nut di chuyen duoc gan trong input action
         //tra lai gia tri float tu -1 den 1
         direction = context.ReadValue<Vector2>().x;
+        MoveAnim();
+    }
 
-        if(direction != 0)
+    private void MoveAnim()
+    {
+        if (direction != 0)
         {
             //set the bool to true so move animation is playing
             animator.SetBool("isMoving", true);
-            if (direction < 0)
-            {
-                sprite.flipX = true;
-            }
-            else if (direction > 0) 
-            { 
-                sprite.flipX = false;            
-            }
+            FlipSprite();
 
-        } else
+        }
+        else
         {
             animator.SetBool("isMoving", false);
         }
-    }  
+    }
+
+    private void FlipSprite()
+    {
+        if (direction < 0)
+        {
+            sprite.flipX = true;
+        }
+        else if (direction > 0)
+        {
+            sprite.flipX = false;
+        }
+    }
 
     //isGrounded prevent infinite jumping and only jump once after the player touched the ground layer
     private bool IsGrounded()
