@@ -13,10 +13,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
-    [SerializeField] private Transform wallCheck;
 
     [SerializeField] private PlayerInput playerInput;
-    [SerializeField] private PhysicsMaterial2D bounceMat, normalMat;
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer sprite;
 
     private float direction;
     private bool canJump = true;
@@ -67,6 +67,24 @@ public class PlayerMovement : MonoBehaviour
         //bien nay doc duoc value cua input khi an nut di chuyen duoc gan trong input action
         //tra lai gia tri float tu -1 den 1
         direction = context.ReadValue<Vector2>().x;
+
+        if(direction != 0)
+        {
+            //set the bool to true so move animation is playing
+            animator.SetBool("isMoving", true);
+            if (direction < 0)
+            {
+                sprite.flipX = true;
+            }
+            else if (direction > 0) 
+            { 
+                sprite.flipX = false;            
+            }
+
+        } else
+        {
+            animator.SetBool("isMoving", false);
+        }
     }  
 
     //isGrounded prevent infinite jumping and only jump once after the player touched the ground layer
