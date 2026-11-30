@@ -34,7 +34,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-       currentYpos = rb.transform.position.y;
+        currentYpos = rb.transform.position.y;
+
+        Debug.Log("current y pos: "+currentYpos);
+
     }
 
     private void FixedUpdate()
@@ -54,32 +57,29 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             canJump = false;
 
-            Debug.Log("press start time: " + pressStartTime);
-
-            animator.SetBool("canJump", true);
+            //Debug.Log("press start time: " + pressStartTime);
+            animator.SetTrigger("holdJump");
+            
         }
         else if (context.canceled && IsGrounded() ) //release Space
         {
-            canJump = true;
-            holdDuration = (float)context.time - pressStartTime;
-            Debug.Log("held duration: " + holdDuration);
+            jumpForceMultiplier(context);
+            animator.SetTrigger("jumping");
 
-            float multiplier = Mathf.Clamp(holdDuration, minMultiplier, maxMultiplier); //clamp dung de goi han multiplier trong 1 khoang
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * multiplier);
-            Debug.Log("long jump");
-
-            animator.SetBool("isJumping", true); //in air
-            
-
-            //set up animation khi fall
-            float deltaY = currentYpos - lastYpos;
-            if ( deltaY < 0)
-            {
-                animator.SetBool("isJumping", false);
-                Debug.Log(deltaY);
-            }
         }
 
+    }
+
+
+    private void jumpForceMultiplier(InputAction.CallbackContext context)
+    {
+        canJump = true;
+        holdDuration = (float)context.time - pressStartTime;
+        //Debug.Log("held duration: " + holdDuration);
+
+        float multiplier = Mathf.Clamp(holdDuration, minMultiplier, maxMultiplier); //clamp dung de goi han multiplier trong 1 khoang
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * multiplier);
+        //Debug.Log("long jump");
     }
 
     public void Move(InputAction.CallbackContext context)

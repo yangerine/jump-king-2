@@ -345,7 +345,7 @@ GameObject:
   - component: {fileID: 928541894}
   - component: {fileID: 928541893}
   m_Layer: 3
-  m_Name: Platform
+  m_Name: Level 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -768,7 +768,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1407707207}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1156,7 +1156,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6030785614983827075, guid: 43fad809659eccf46976935daefbe374, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -3.14
       objectReference: {fileID: 0}
     - target: {fileID: 6030785614983827075, guid: 43fad809659eccf46976935daefbe374, type: 3}
       propertyPath: m_LocalPosition.z
