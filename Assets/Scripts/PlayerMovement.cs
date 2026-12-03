@@ -26,17 +26,15 @@ public class PlayerMovement : MonoBehaviour
 
     private float pressStartTime;
     private float holdDuration;
+    private float deltaY;
 
     private void Start()
     {
-        lastYpos = rb.transform.position.y;
+
     }
 
     private void Update()
     {
-        currentYpos = rb.transform.position.y;
-
-        Debug.Log("current y pos: "+currentYpos);
 
     }
 
@@ -46,7 +44,15 @@ public class PlayerMovement : MonoBehaviour
         if ( IsGrounded() && canJump)
         {
             rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);
+            //animator.SetBool("isJumping", false);
+
+        } else if ( IsGrounded() )
+        {
+            animator.SetBool("isJumping", false);
         }
+        animator.SetFloat("yVelocity", rb.linearVelocity.y);
+
+
     }
 
     public void Jump(InputAction.CallbackContext context)
@@ -58,16 +64,18 @@ public class PlayerMovement : MonoBehaviour
             canJump = false;
 
             //Debug.Log("press start time: " + pressStartTime);
-            animator.SetTrigger("holdJump");
+            animator.SetBool("holdJump", true);
             
         }
         else if (context.canceled && IsGrounded() ) //release Space
         {
             jumpForceMultiplier(context);
-            animator.SetTrigger("jumping");
-
+            
+            animator.SetBool("holdJump", false );
+            animator.SetBool("isJumping", true );
         }
 
+        
     }
 
 
