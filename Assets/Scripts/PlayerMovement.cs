@@ -40,11 +40,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        IsGrounded = UpdateGroundCheck();
         //Handle Move in real time
-        if ( IsGrounded())
+        if (IsGrounded && canJump)
         {
             rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);
-            Debug.Log(IsGrounded());
+            
         }
         animator.SetFloat("yVelocity", rb.linearVelocity.y);
 
@@ -53,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext context)
     {
-        if (context.performed && IsGrounded() && canJump) //hold Space
+        if (context.performed && IsGrounded && canJump) //hold Space
         {
             pressStartTime = (float)context.startTime;
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
@@ -63,7 +64,7 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("holdJump", true);
             
         }
-        else if (context.canceled /*&& IsGrounded()*/ ) //release Space
+        else if (context.canceled && IsGrounded) //release Space
         {
             jumpForceMultiplier(context);
             
@@ -122,7 +123,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //isGrounded prevent infinite jumping and only jump once after the player touched the ground layer
-    private bool IsGrounded()
+    private bool UpdateGroundCheck()
     {
         var isGrounded =  Physics2D.OverlapCapsule(groundCheck.position, new Vector2(1f, 0.05f), CapsuleDirection2D.Horizontal, 0, groundLayer);
         animator.SetBool("isIdle", isGrounded);
@@ -130,5 +131,6 @@ public class PlayerMovement : MonoBehaviour
         return isGrounded;
     }
 
+    private bool IsGrounded { get; set; }
 
 }
