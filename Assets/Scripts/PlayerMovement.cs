@@ -27,6 +27,8 @@ public class PlayerMovement : MonoBehaviour
     private float pressStartTime;
     private float holdDuration;
     private float deltaY;
+    private float maxFallHeight = 4f;
+    private float jumpSpeed;
 
     private void Start()
     {
@@ -47,7 +49,17 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);
             
         }
-        animator.SetFloat("yVelocity", rb.linearVelocity.y);
+        //take damage animation (calculate by fall distance or fall time?)
+        //if calculate by yVelocity when the player touch the ground -> 0
+        animator.SetFloat("yVelocity", jumpSpeed);
+        jumpSpeed = rb.linearVelocity.y;
+
+        if (jumpSpeed < -maxFallHeight && IsGrounded)
+        {
+            animator.SetBool("takeDamage", true);
+            Debug.Log("y velocity: " + jumpSpeed);
+        }
+
 
 
     }
@@ -69,7 +81,6 @@ public class PlayerMovement : MonoBehaviour
             jumpForceMultiplier(context);
             
             animator.SetBool("holdJump", false );
-            //animator.SetBool("isJumping", true );
         }
 
         
@@ -99,8 +110,8 @@ public class PlayerMovement : MonoBehaviour
     {
         if (direction != 0)
         {
-            //set the bool to true so move animation is playing
             animator.SetBool("isMoving", true);
+            animator.SetBool("takeDamage", false);
             FlipSprite();
 
         }

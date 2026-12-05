@@ -1523,6 +1523,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7180674280574075609, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
+      propertyPath: m_Size.x
+      value: 1.0139527
+      objectReference: {fileID: 0}
+    - target: {fileID: 7180674280574075609, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.006976396
+      objectReference: {fileID: 0}
     - target: {fileID: 8229670490333211073, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
       propertyPath: m_Name
       value: Ground_1
