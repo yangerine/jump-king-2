@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
+    [SerializeField] private Camera camera;
 
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private Animator animator;
@@ -23,11 +25,12 @@ public class PlayerMovement : MonoBehaviour
 
     private float direction;
     private bool canJump = true;
+    private bool damageRange = false;
 
     private float pressStartTime;
     private float holdDuration;
     private float deltaY;
-    private float maxFallHeight = 4f;
+    public float maxFallHeight = 10f;
     private float jumpSpeed;
 
     private void Start()
@@ -37,31 +40,54 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        UpdateGroundCheck();
+        jumpSpeed = rb.linearVelocity.y;
 
     }
 
     private void FixedUpdate()
     {
-        IsGrounded = UpdateGroundCheck();
         //Handle Move in real time
-        if (IsGrounded && canJump)
-        {
-            rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);
-            
-        }
+        HandleMovement();
+
         //take damage animation (calculate by fall distance or fall time?)
         //if calculate by yVelocity when the player touch the ground -> 0
         animator.SetFloat("yVelocity", jumpSpeed);
-        jumpSpeed = rb.linearVelocity.y;
 
-        if (jumpSpeed < -maxFallHeight && IsGrounded)
+
+        //Debug.Log("y velocity: " + jumpSpeed);
+        //if (jumpSpeed < -maxFallHeight)
+        //    Debug.Log(" fall down");
+        //if (IsGrounded)
+        //    Debug.Log(" stand");
+
+
+        //if (jumpSpeed < -maxFallHeight)
+        //{
+        //    damageRange = true;
+        //    Debug.Log($"in range and isGrounded: {IsGrounded}");
+        //    Debug.Log(IsGrounded);
+
+        //    if (IsGrounded)
+        //    {
+        //        animator.SetBool("takeDamage", true);
+        //        Debug.Log(IsGrounded);
+        //    }
+        //}
+
+    }
+
+    //private void OnTriggerEnter2D(Collider2D collision)
+    //{
+    //    camera.transform.position = new Vector2(transform.position.x, 10f);
+    //}
+    private void HandleMovement()
+    {
+        if (IsGrounded && canJump)
         {
-            animator.SetBool("takeDamage", true);
-            Debug.Log("y velocity: " + jumpSpeed);
+            rb.linearVelocity = new Vector2(direction * speed, rb.linearVelocity.y);
+
         }
-
-
-
     }
 
     public void Jump(InputAction.CallbackContext context)
@@ -74,16 +100,16 @@ public class PlayerMovement : MonoBehaviour
 
             //Debug.Log("press start time: " + pressStartTime);
             animator.SetBool("holdJump", true);
-            
+
         }
         else if (context.canceled && IsGrounded) //release Space
         {
             jumpForceMultiplier(context);
-            
-            animator.SetBool("holdJump", false );
+
+            animator.SetBool("holdJump", false);
         }
 
-        
+
     }
 
 
@@ -136,10 +162,26 @@ public class PlayerMovement : MonoBehaviour
     //isGrounded prevent infinite jumping and only jump once after the player touched the ground layer
     private bool UpdateGroundCheck()
     {
-        var isGrounded =  Physics2D.OverlapCapsule(groundCheck.position, new Vector2(1f, 0.05f), CapsuleDirection2D.Horizontal, 0, groundLayer);
-        animator.SetBool("isIdle", isGrounded);
-        animator.SetBool("isJumping", !isGrounded);
-        return isGrounded;
+        IsGrounded = Physics2D.OverlapCapsule(groundCheck.position, new Vector2(1f, 0.05f), CapsuleDirection2D.Horizontal, 0, groundLayer);
+
+
+        if (jumpSpeed < -maxFallHeight)
+        {
+            damageRange = true;
+            //Debug.Log($"speed: {jumpSpeed} and isGrounded: {IsGrounded}");
+            //Debug.Log(IsGrounded);
+
+            if (IsGrounded)
+            {
+                animator.SetBool("takeDamage", true);
+                Debug.Log(IsGrounded);
+            }
+        }
+
+
+        animator.SetBool("isIdle", IsGrounded);
+        animator.SetBool("isJumping", !IsGrounded);
+        return IsGrounded;
     }
 
     private bool IsGrounded { get; set; }
