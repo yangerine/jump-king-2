@@ -1843,6 +1843,10 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 1.6
       objectReference: {fileID: 0}
+    - target: {fileID: 6647270280665208395, guid: 43fad809659eccf46976935daefbe374, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6742939826581609278, guid: 43fad809659eccf46976935daefbe374, type: 3}
       propertyPath: speed
       value: 5
@@ -1863,6 +1867,10 @@ PrefabInstance:
       propertyPath: holdSpeed
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6742939826581609278, guid: 43fad809659eccf46976935daefbe374, type: 3}
+      propertyPath: wallCheck
+      value: 
+      objectReference: {fileID: 2018159963}
     - target: {fileID: 6742939826581609278, guid: 43fad809659eccf46976935daefbe374, type: 3}
       propertyPath: lowerCheck
       value: 
@@ -2204,6 +2212,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1927233206354986497, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
   m_PrefabInstance: {fileID: 1987572903}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2018159963 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4726793004558543841, guid: 43fad809659eccf46976935daefbe374, type: 3}
+  m_PrefabInstance: {fileID: 1785439350}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

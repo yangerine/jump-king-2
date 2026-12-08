@@ -11,9 +11,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float minMultiplier;
 
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Camera camera;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
-    [SerializeField] private Camera camera;
+    [SerializeField] private Transform wallCheck;
     [SerializeField] private Collider2D upperCheck;
     [SerializeField] private Collider2D lowerCheck;
 
@@ -40,6 +41,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         UpdateGroundCheck();
+        UpdateWallCheck();
         jumpHeight = rb.linearVelocity.y;
     }
 
@@ -106,7 +108,6 @@ public class PlayerMovement : MonoBehaviour
 
         float multiplier = Mathf.Clamp(holdDuration, minMultiplier, maxMultiplier); //clamp dung de goi han multiplier trong 1 khoang
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * multiplier);
-        //Debug.Log("long jump");
     }
 
     public void Move(InputAction.CallbackContext context)
@@ -166,6 +167,15 @@ public class PlayerMovement : MonoBehaviour
         return IsGrounded;
     }
 
+    private bool UpdateWallCheck()
+    {
+        hitWall = Physics2D.OverlapBox(wallCheck.position, new Vector2(0.1f ,1f ), 0, groundLayer );
+        Debug.Log("Hit wall: " + hitWall);
+
+        return hitWall;
+    }
+
     private bool IsGrounded { get; set; }
+    private bool hitWall {  get; set; }
 
 }
