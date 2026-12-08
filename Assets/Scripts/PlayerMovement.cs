@@ -138,6 +138,7 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetBool("isMoving", true);
             animator.SetBool("takeDamage", false);
+            damageRange = false;
             FlipSprite();
 
         }
@@ -170,13 +171,20 @@ public class PlayerMovement : MonoBehaviour
             damageRange = true;
             //Debug.Log($"speed: {jumpSpeed} and isGrounded: {IsGrounded}");
             //Debug.Log(IsGrounded);
+            Debug.Log(jumpSpeed);
 
-            if (IsGrounded)
-            {
-                animator.SetBool("takeDamage", true);
-                Debug.Log(IsGrounded);
-            }
+            
         }
+        if (damageRange == true)
+            { 
+                if (IsGrounded)
+                {
+
+                animator.SetBool("takeDamage", true);
+                
+                Debug.Log(IsGrounded + " landed");
+                }
+            }
 
 
         animator.SetBool("isIdle", IsGrounded);
