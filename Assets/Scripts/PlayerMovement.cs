@@ -86,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
 
             //set animation
             animator.SetBool("holdJump", true);
+            animator.SetBool("takeDamage", false);
 
         }
         else if (context.canceled && IsGrounded) //release Space
