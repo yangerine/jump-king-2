@@ -9,31 +9,28 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float maxMultiplier;
     [SerializeField] private float minMultiplier;
-    private float holdSpeed = 2;
-
-    private float lastYpos;
-    private float currentYpos;
-
-    private float multiplier;
 
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Camera camera;
+    [SerializeField] private Collider2D upperCheck;
+    [SerializeField] private Collider2D lowerCheck;
 
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer sprite;
 
+    private float holdSpeed = 2;
     private float direction;
-    private bool canJump = true;
-    private bool damageRange = false;
 
     private float pressStartTime;
     private float holdDuration;
-    private float deltaY;
-    public float maxFallHeight = 10f;
     private float jumpHeight;
+    public float maxFallHeight = 10f;
+
+    private bool canJump = true;
+    private bool damageRange = false;
 
     private void Start()
     {
@@ -44,7 +41,6 @@ public class PlayerMovement : MonoBehaviour
     {
         UpdateGroundCheck();
         jumpHeight = rb.linearVelocity.y;
-
     }
 
     private void FixedUpdate()
@@ -55,10 +51,21 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-    //private void OnTriggerEnter2D(Collider2D collision)
-    //{
-    //    camera.transform.position = new Vector2(transform.position.x, 10f);
-    //}
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision == upperCheck)
+        {
+            camera.transform.position = new Vector3(camera.transform.position.x,
+                                    camera.transform.position.y + 10f, camera.transform.position.z);
+        }
+        else if (collision == lowerCheck)
+        {
+            camera.transform.position = new Vector3(camera.transform.position.x,
+                                    camera.transform.position.y - 10f, camera.transform.position.z);
+        }
+    }
+
+
     private void HandleMovement()
     {
         if (IsGrounded && canJump)

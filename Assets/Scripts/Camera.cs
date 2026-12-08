@@ -4,7 +4,8 @@ public class Camera : MonoBehaviour
 {
     [SerializeField] private Camera camera;
     [SerializeField] private GameObject player;
-    [SerializeField] private Collider2D levelCheck;
+    [SerializeField] private Collider2D upperCheck;
+    [SerializeField] private Collider2D lowerCheck;
 
     private float nextPosition = 10f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,8 +20,4 @@ public class Camera : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        camera.transform.position = new Vector2(camera.transform.position.x, nextPosition);
-    }
 }
