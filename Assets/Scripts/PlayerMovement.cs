@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float maxMultiplier;
     [SerializeField] private float minMultiplier;
+    private float holdSpeed = 2;
+
     private float lastYpos;
     private float currentYpos;
 
@@ -31,7 +33,7 @@ public class PlayerMovement : MonoBehaviour
     private float holdDuration;
     private float deltaY;
     public float maxFallHeight = 10f;
-    private float jumpSpeed;
+    private float jumpHeight;
 
     private void Start()
     {
@@ -41,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         UpdateGroundCheck();
-        jumpSpeed = rb.linearVelocity.y;
+        jumpHeight = rb.linearVelocity.y;
 
     }
 
@@ -49,31 +51,7 @@ public class PlayerMovement : MonoBehaviour
     {
         //Handle Move in real time
         HandleMovement();
-
-        //take damage animation (calculate by fall distance or fall time?)
-        //if calculate by yVelocity when the player touch the ground -> 0
-        animator.SetFloat("yVelocity", jumpSpeed);
-
-
-        //Debug.Log("y velocity: " + jumpSpeed);
-        //if (jumpSpeed < -maxFallHeight)
-        //    Debug.Log(" fall down");
-        //if (IsGrounded)
-        //    Debug.Log(" stand");
-
-
-        //if (jumpSpeed < -maxFallHeight)
-        //{
-        //    damageRange = true;
-        //    Debug.Log($"in range and isGrounded: {IsGrounded}");
-        //    Debug.Log(IsGrounded);
-
-        //    if (IsGrounded)
-        //    {
-        //        animator.SetBool("takeDamage", true);
-        //        Debug.Log(IsGrounded);
-        //    }
-        //}
+        animator.SetFloat("yVelocity", jumpHeight);
 
     }
 
@@ -92,13 +70,14 @@ public class PlayerMovement : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext context)
     {
+        damageRange = false;
         if (context.performed && IsGrounded && canJump) //hold Space
         {
             pressStartTime = (float)context.startTime;
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             canJump = false;
 
-            //Debug.Log("press start time: " + pressStartTime);
+            //set animation
             animator.SetBool("holdJump", true);
 
         }
@@ -108,15 +87,13 @@ public class PlayerMovement : MonoBehaviour
 
             animator.SetBool("holdJump", false);
         }
-
-
     }
 
 
     private void jumpForceMultiplier(InputAction.CallbackContext context)
     {
         canJump = true;
-        holdDuration = (float)context.time - pressStartTime;
+        holdDuration = ((float)context.time - pressStartTime) * holdSpeed;
         //Debug.Log("held duration: " + holdDuration);
 
         float multiplier = Mathf.Clamp(holdDuration, minMultiplier, maxMultiplier); //clamp dung de goi han multiplier trong 1 khoang
@@ -140,7 +117,6 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("takeDamage", false);
             damageRange = false;
             FlipSprite();
-
         }
         else
         {
@@ -165,27 +141,17 @@ public class PlayerMovement : MonoBehaviour
     {
         IsGrounded = Physics2D.OverlapCapsule(groundCheck.position, new Vector2(1f, 0.05f), CapsuleDirection2D.Horizontal, 0, groundLayer);
 
-
-        if (jumpSpeed < -maxFallHeight)
-        {
+        if (jumpHeight < -maxFallHeight)
             damageRange = true;
-            //Debug.Log($"speed: {jumpSpeed} and isGrounded: {IsGrounded}");
-            //Debug.Log(IsGrounded);
-            Debug.Log(jumpSpeed);
 
-            
-        }
         if (damageRange == true)
-            { 
-                if (IsGrounded)
-                {
-
+        {
+            if (IsGrounded)
+            {
                 animator.SetBool("takeDamage", true);
-                
-                Debug.Log(IsGrounded + " landed");
-                }
+                animator.SetBool("holdJump", false);
             }
-
+        }
 
         animator.SetBool("isIdle", IsGrounded);
         animator.SetBool("isJumping", !IsGrounded);
