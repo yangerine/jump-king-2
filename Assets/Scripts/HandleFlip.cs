@@ -19,9 +19,10 @@ public class HandleFlip : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
         animator.SetBool("hitWall", WallCheck());
+        Debug.Log(WallCheck());
 
+        //add -gravity when hit wall while falling
     }
     private bool WallCheck()
     {
