@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float maxMultiplier;
     [SerializeField] private float minMultiplier;
+    [SerializeField] private float cameraDistance;
 
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Camera camera;
@@ -40,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        Debug.DrawRay(transform.position, Vector2.right * 0.5f, Color.red);
+
         UpdateGroundCheck();
         UpdateWallCheck();
         jumpHeight = rb.linearVelocity.y;
@@ -53,17 +56,20 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    //camera set up
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision == upperCheck)
         {
+            Debug.Log("cam up");
             camera.transform.position = new Vector3(camera.transform.position.x,
-                                    camera.transform.position.y + 10f, camera.transform.position.z);
+                                    camera.transform.position.y + cameraDistance, camera.transform.position.z);
         }
         else if (collision == lowerCheck)
         {
+            Debug.Log("cam down");
             camera.transform.position = new Vector3(camera.transform.position.x,
-                                    camera.transform.position.y - 10f, camera.transform.position.z);
+                                    camera.transform.position.y - cameraDistance, camera.transform.position.z);
         }
     }
 
@@ -169,9 +175,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool UpdateWallCheck()
     {
-        hitWall = Physics2D.OverlapBox(wallCheck.position, new Vector2(0.1f ,1f ), 0, groundLayer );
-        Debug.Log("Hit wall: " + hitWall);
-
+        hitWall = Physics2D.Raycast( transform.position, Vector2.right, 0.5f, groundLayer );
+        
+        Debug.Log("hit wall: " + hitWall);
         return hitWall;
     }
 
