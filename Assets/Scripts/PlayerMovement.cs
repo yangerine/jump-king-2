@@ -15,7 +15,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GameObject camera;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
-    [SerializeField] private Transform wallCheck;
+    [SerializeField] private GameObject wallCheckR;
+    [SerializeField] private GameObject wallCheckL;
+
     [SerializeField] private Collider2D upperCheck;
     [SerializeField] private Collider2D lowerCheck;
 
@@ -129,6 +131,7 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("isMoving", true);
             animator.SetBool("takeDamage", false);
             damageRange = false;
+
             FlipSprite();
         }
         else
@@ -139,14 +142,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void FlipSprite()
     {
-        if (direction < 0)
-        {
-            sprite.flipX = true;
-        }
-        else if (direction > 0)
-        {
-            sprite.flipX = false;
-        }
+        wallCheckL.SetActive(direction <0);
+        wallCheckR.SetActive(direction > 0);
+        sprite.flipX = direction < 0;
+
     }
 
     //isGrounded prevent infinite jumping and only jump once after the player touched the ground layer

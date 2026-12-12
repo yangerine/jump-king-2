@@ -1907,6 +1907,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallCheckR
       objectReference: {fileID: 0}
+    - target: {fileID: 6097041247069006543, guid: 43fad809659eccf46976935daefbe374, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6269448125908635695, guid: 43fad809659eccf46976935daefbe374, type: 3}
       propertyPath: m_Size.x
       value: 0.83270997
@@ -1971,6 +1975,14 @@ PrefabInstance:
       propertyPath: upperCheck
       value: 
       objectReference: {fileID: 1407707208}
+    - target: {fileID: 6742939826581609278, guid: 43fad809659eccf46976935daefbe374, type: 3}
+      propertyPath: wallCheckL
+      value: 
+      objectReference: {fileID: 1196780587}
+    - target: {fileID: 6742939826581609278, guid: 43fad809659eccf46976935daefbe374, type: 3}
+      propertyPath: wallCheckR
+      value: 
+      objectReference: {fileID: 399697363}
     - target: {fileID: 6742939826581609278, guid: 43fad809659eccf46976935daefbe374, type: 3}
       propertyPath: maxFallHeight
       value: 20

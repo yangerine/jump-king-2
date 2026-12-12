@@ -21,7 +21,7 @@ public class HandleFlip : MonoBehaviour
     {
         animator.SetBool("hitWall", WallCheck());
         Debug.Log(WallCheck());
-
+        
         //add -gravity when hit wall while falling
     }
     private bool WallCheck()
