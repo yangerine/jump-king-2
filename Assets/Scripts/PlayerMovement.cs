@@ -43,10 +43,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        //Debug.DrawRay(transform.position, Vector2.right * 0.5f, Color.red);
 
         UpdateGroundCheck();
-        //UpdateWallCheck();
         jumpHeight = rb.linearVelocity.y;
     }
 
@@ -170,15 +168,6 @@ public class PlayerMovement : MonoBehaviour
         return IsGrounded;
     }
 
-    //private bool UpdateWallCheck()
-    //{
-    //    hitWall = Physics2D.Raycast( transform.position, Vector2.right, 0.5f, groundLayer );
-        
-    //    Debug.Log("hit wall: " + hitWall);
-    //    return hitWall;
-    //}
-
     private bool IsGrounded { get; set; }
-    //private bool hitWall {  get; set; }
 
 }

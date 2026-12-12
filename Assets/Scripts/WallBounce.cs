@@ -2,21 +2,37 @@ using UnityEngine;
 
 public class WallBounce : MonoBehaviour
 {
-    [SerializeField] private PhysicsMaterial2D bounce;
-    [SerializeField] private LayerMask wall;
-    [SerializeField] private Transform leftWallCheck;
-    [SerializeField] private Transform rightWallCheck;
+    [SerializeField] private Rigidbody2D rb;
 
+    private PhysicsMaterial2D material;
+    private Vector2 jumpAngle;
+    private Vector2 bounceAngle;
+    private Vector2 bounceVelocity;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private bool hitWall = false;
+
+    //check velocity + or -
+    //remove bounce, write new bounce logic
+    //if y velocity + -> bounce up with what angle
+    //if - -> ?
+    //bounce angle should be mirror to the jumpAngle
+
+    private void Start()
     {
-        
+        material = GetComponent<PhysicsMaterial2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        jumpAngle = new Vector2 (rb.linearVelocityX, rb.linearVelocityY);
+
+
+        if (hitWall == true)
+        {
+            if (rb.linearVelocityX > 0)
+            {
+                material.bounciness = 3f;
+            }
+        }
     }
 }
