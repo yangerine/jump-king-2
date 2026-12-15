@@ -36,14 +36,9 @@ public class PlayerMovement : MonoBehaviour
     private bool canJump = true;
     private bool damageRange = false;
 
-    private void Start()
-    {
-
-    }
 
     private void Update()
     {
-
         UpdateGroundCheck();
         jumpHeight = rb.linearVelocity.y;
     }

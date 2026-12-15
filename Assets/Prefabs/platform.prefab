@@ -337,7 +337,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5870666954344412196}
   - component: {fileID: 2403800183934993635}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: RightWallCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -369,7 +369,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: f8bf8731e7b0a4a4ba1f42afeec66af6, type: 2}
+  m_Material: {fileID: 6200000, guid: 233bafa470e690f4fba6adbe5bd39e1e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -415,7 +415,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2610999227087179474}
   - component: {fileID: 7936265904237119815}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: LeftWallCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -447,7 +447,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: f8bf8731e7b0a4a4ba1f42afeec66af6, type: 2}
+  m_Material: {fileID: 6200000, guid: 233bafa470e690f4fba6adbe5bd39e1e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
