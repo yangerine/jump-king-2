@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private GameObject wallCheckR;
     [SerializeField] private GameObject wallCheckL;
+    [SerializeField] private Collider2D playerCollider;
 
     [SerializeField] private Collider2D upperCheck;
     [SerializeField] private Collider2D lowerCheck;
@@ -41,6 +42,7 @@ public class PlayerMovement : MonoBehaviour
     {
         UpdateGroundCheck();
         jumpHeight = rb.linearVelocity.y;
+        OnTriggerEnter2D(playerCollider);
     }
 
     private void FixedUpdate()
@@ -52,12 +54,13 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //camera set up
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision) //dinh collider cua wall check
     {
         if (collision == upperCheck)
         {
             camera.transform.position = new Vector3(camera.transform.position.x,
                                     camera.transform.position.y + cameraDistance, camera.transform.position.z);
+            //Debug.LogError("cam up");
         }
         else if (collision == lowerCheck)
         {

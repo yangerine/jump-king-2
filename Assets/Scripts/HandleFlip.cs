@@ -63,7 +63,7 @@ public class HandleFlip : MonoBehaviour
 
             rb.linearVelocity = reflected * reflectedStr;
             
-            DebugDraw(hitPoint, normal, incoming, reflected);
+            //DebugDraw(hitPoint, normal, incoming, reflected);
     }
 
     private void DebugDraw(Vector2 hitPoint, Vector2 normal, Vector2 incoming, Vector2 reflected)
