@@ -801,7 +801,7 @@ Transform:
   m_GameObject: {fileID: 281188323}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -5.5, z: 10}
+  m_LocalPosition: {x: 0, y: -5.64, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2273,7 +2273,7 @@ Transform:
   m_GameObject: {fileID: 1407707207}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 6, z: 10}
+  m_LocalPosition: {x: 0, y: 5.86, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2784,6 +2784,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1927233206354986497, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
   m_PrefabInstance: {fileID: 1588302043}
   m_PrefabAsset: {fileID: 0}
+--- !u!61 &1623540241 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5178252086088061892, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
+  m_PrefabInstance: {fileID: 99935013144207275}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1636080828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3171,11 +3176,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4858524853337329000, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 4858524853337329000, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.307
+      value: -3.24
       objectReference: {fileID: 0}
     - target: {fileID: 4858524853337329000, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3221,6 +3226,10 @@ PrefabInstance:
       propertyPath: upperCheck
       value: 
       objectReference: {fileID: 1407707208}
+    - target: {fileID: 5570646006569801941, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
+      propertyPath: playerCollider
+      value: 
+      objectReference: {fileID: 1623540241}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
