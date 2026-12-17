@@ -95,6 +95,7 @@ public class PlayerMovement : MonoBehaviour
             jumpForceMultiplier(context);
 
             animator.SetBool("holdJump", false);
+            //Debug.DrawRay(rb.position, rb.linearVelocity, Color.yellow);
         }
     }
 

@@ -274,6 +274,10 @@ PrefabInstance:
       propertyPath: isBounce
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1504670335425597756, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
+      propertyPath: wallLayer.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 2039038542337697557, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
       propertyPath: m_Name
       value: Player Variant
@@ -329,6 +333,10 @@ PrefabInstance:
     - target: {fileID: 5976505857818812643, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
       propertyPath: isBounce
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5976505857818812643, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
+      propertyPath: wallLayer.m_Bits
+      value: 64
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -394,6 +402,10 @@ PrefabInstance:
     - target: {fileID: 8229670490333211073, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
       propertyPath: m_Name
       value: platform (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229670490333211073, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -676,6 +688,10 @@ PrefabInstance:
     - target: {fileID: 8229670490333211073, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
       propertyPath: m_Name
       value: platform (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229670490333211073, guid: b3ca20c0ededbb24fb5571e4d85ed2da, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
