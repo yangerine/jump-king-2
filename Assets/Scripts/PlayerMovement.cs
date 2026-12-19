@@ -9,16 +9,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float maxMultiplier;
     [SerializeField] private float minMultiplier;
-    //[SerializeField] private float cameraDistance;
 
     [SerializeField] private Rigidbody2D rb;
-    //[SerializeField] private GameObject camera;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private GameObject wallCheckR;
     [SerializeField] private GameObject wallCheckL;
     [SerializeField] private Collider2D playerCollider;
-
     [SerializeField] private Collider2D upperCheck;
     [SerializeField] private Collider2D lowerCheck;
 
@@ -26,9 +23,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer sprite;
 
-    private float holdSpeed = 2;
-    private float direction;
+    [SerializeField] private float gravity;
 
+    private float fallGravity = 20f;
+    private float holdSpeed = 2f;
+    private float direction;
     private float pressStartTime;
     private float holdDuration;
     private float jumpHeight;
@@ -51,22 +50,6 @@ public class PlayerMovement : MonoBehaviour
         animator.SetFloat("yVelocity", jumpHeight);
 
     }
-
-    //camera set up
-    //private void OnTriggerEnter2D(Collider2D collision) //dinh collider cua wall check
-    //{
-    //    if (collision == upperCheck)
-    //    {
-    //        camera.transform.position = new Vector3(camera.transform.position.x,
-    //                                camera.transform.position.y + cameraDistance, camera.transform.position.z);
-    //        //Debug.LogError("cam up");
-    //    }
-    //    else if (collision == lowerCheck)
-    //    {
-    //        camera.transform.position = new Vector3(camera.transform.position.x,
-    //                                camera.transform.position.y - cameraDistance, camera.transform.position.z);
-    //    }
-    //}
 
 
     private void HandleMovement()
@@ -110,6 +93,7 @@ public class PlayerMovement : MonoBehaviour
 
         float multiplier = Mathf.Clamp(holdDuration, minMultiplier, maxMultiplier); //clamp dung de goi han multiplier trong 1 khoang
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * multiplier);
+        rb.gravityScale = gravity;
     }
 
     public void Move(InputAction.CallbackContext context)
@@ -154,6 +138,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (damageRange == true)
         {
+            rb.gravityScale = fallGravity;
             if (IsGrounded)
             {
                 animator.SetBool("takeDamage", true);

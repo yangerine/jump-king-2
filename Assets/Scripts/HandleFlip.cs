@@ -17,18 +17,15 @@ public class HandleFlip : MonoBehaviour
     [SerializeField] private float reflectionLength = 5f;
     [SerializeField] private float normalLength = 2f;
     [SerializeField] private float debugDuration = 5f;
-    [SerializeField] private float reflectedStr = 10f;
+    [SerializeField] private float bounceGravity;
 
-
-    //toggle if detect wall -> turn on bounce if not turn off bounce
-    private void Start()
-    {
-    }
+    private float reflectForce = 2f;
+    private float bounceHeight = 12f;
 
     void Update()
     {
         animator.SetBool("hitWall", WallCheck());
-        Debug.Log(WallCheck());
+        //Debug.Log(WallCheck());
     }
 
     public bool WallCheck()
@@ -43,27 +40,30 @@ public class HandleFlip : MonoBehaviour
     {
         if (!isBounce)
             return;
-        //right side is bugged
         
-            isBounce = false;
-            ContactPoint2D contact = collision.GetContact(0);
+        isBounce = false;
+        ContactPoint2D contact = collision.GetContact(0);
 
-            Vector2 hitPoint = contact.point;
-            Vector2 normal = contact.normal.normalized;
+        Vector2 hitPoint = contact.point;
+        Vector2 normal = contact.normal.normalized;
 
-            // Incoming velocity
-            Vector2 incoming = collision.relativeVelocity.normalized; //lay diem contact giua 2 colliders
+        // Incoming velocity
+        Vector2 incoming = collision.relativeVelocity.normalized; //lay diem contact giua 2 colliders
 
-            if (collision.relativeVelocity.sqrMagnitude < 0.0001f)
-                return;
+        if (collision.relativeVelocity.sqrMagnitude < 0.0001f)
+            return;
 
-            // Calculate reflected direction
-            Vector2 reflected = -Vector2.Reflect(incoming, normal);
-            //Debug.LogError("hit");
+        // Calculate reflected direction
+        Vector2 reflected = -Vector2.Reflect(incoming, normal);
+        //Debug.LogError("hit");
 
-            rb.linearVelocity = reflected * reflectedStr;
+        //rb.linearVelocity = reflected * reflectForce;
+        rb.linearVelocity = new Vector2(reflected.x * reflectForce, reflected.y + bounceHeight);
+
+        rb.gravityScale = bounceGravity;
+        Debug.Log(rb.linearVelocity);
             
-            //DebugDraw(hitPoint, normal, incoming, reflected);
+        //DebugDraw(hitPoint, normal, incoming, reflected);
     }
 
     private void DebugDraw(Vector2 hitPoint, Vector2 normal, Vector2 incoming, Vector2 reflected)
