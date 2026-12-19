@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
@@ -43,7 +44,7 @@ public class MainMenu : MonoBehaviour
 
     public void OnNewGameButtonPress()
     {
-        Debug.Log("Load Scene: Start Screen");
+        SceneManager.LoadScene("InGameScene");
     }
 
     public void OnContinueButtonPess()
