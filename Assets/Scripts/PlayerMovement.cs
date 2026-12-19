@@ -32,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
     private float pressStartTime;
     private float holdDuration;
     private float jumpHeight;
-    public float maxFallHeight = 10f;
+    public float maxFallHeight = 5f;
 
     private bool canJump = true;
     private bool damageRange = false;
@@ -42,7 +42,6 @@ public class PlayerMovement : MonoBehaviour
     {
         UpdateGroundCheck();
         jumpHeight = rb.linearVelocity.y;
-        OnTriggerEnter2D(playerCollider);
     }
 
     private void FixedUpdate()

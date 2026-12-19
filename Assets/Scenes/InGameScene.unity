@@ -3227,6 +3227,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1407707208}
     - target: {fileID: 5570646006569801941, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
+      propertyPath: cameraDistance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570646006569801941, guid: 4cb9213bb8cdf484eb48da862ea5b1ab, type: 3}
       propertyPath: playerCollider
       value: 
       objectReference: {fileID: 1623540241}
