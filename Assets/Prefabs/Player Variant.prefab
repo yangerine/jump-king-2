@@ -115,6 +115,54 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &7139189172761199131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 504455818609747408}
+  - component: {fileID: 903394693745804688}
+  m_Layer: 0
+  m_Name: CameraCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &504455818609747408
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7139189172761199131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4858524853337329000}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &903394693745804688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7139189172761199131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5a5f2ac569936c40b9ca2efb1358f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Camera
+  camera: {fileID: 0}
+  upperCheck: {fileID: 0}
+  lowerCheck: {fileID: 0}
+  cameraDistance: 10
 --- !u!1 &7536295474020320960
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,12 +254,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b51acafefa4f71e41ad5437343e4c17a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HandleFlip
-  groundLayer:
+  wallLayer:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 0
   wallCheck: {fileID: 3421172600584522926}
   animator: {fileID: 4246223410608054002}
   rb: {fileID: 1009570228810948003}
+  isBounce: 0
+  incomingLength: 3
+  reflectionLength: 5
+  normalLength: 2
+  debugDuration: 5
+  reflectedStr: 10
 --- !u!1001 &1215220987544568811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -390,6 +444,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6030785614983827075, guid: 43fad809659eccf46976935daefbe374, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5057677419803596442}
+    - targetCorrespondingSourceObject: {fileID: 6030785614983827075, guid: 43fad809659eccf46976935daefbe374, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 504455818609747408}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7694395927218157785, guid: 43fad809659eccf46976935daefbe374, type: 3}
       insertIndex: -1
@@ -430,12 +487,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b51acafefa4f71e41ad5437343e4c17a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HandleFlip
-  groundLayer:
+  wallLayer:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 0
   wallCheck: {fileID: 5856267472863422474}
   animator: {fileID: 4246223410608054002}
   rb: {fileID: 1009570228810948003}
+  isBounce: 0
+  incomingLength: 3
+  reflectionLength: 5
+  normalLength: 2
+  debugDuration: 5
+  reflectedStr: 10
 --- !u!4 &5856267472863422474 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4726793004558543841, guid: 43fad809659eccf46976935daefbe374, type: 3}

@@ -9,10 +9,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce;
     [SerializeField] private float maxMultiplier;
     [SerializeField] private float minMultiplier;
-    [SerializeField] private float cameraDistance;
+    //[SerializeField] private float cameraDistance;
 
     [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private GameObject camera;
+    //[SerializeField] private GameObject camera;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private GameObject wallCheckR;
@@ -32,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
     private float pressStartTime;
     private float holdDuration;
     private float jumpHeight;
-    public float maxFallHeight = 5f;
+    public float maxFallHeight = 10f;
 
     private bool canJump = true;
     private bool damageRange = false;
@@ -53,20 +53,20 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //camera set up
-    private void OnTriggerEnter2D(Collider2D collision) //dinh collider cua wall check
-    {
-        if (collision == upperCheck)
-        {
-            camera.transform.position = new Vector3(camera.transform.position.x,
-                                    camera.transform.position.y + cameraDistance, camera.transform.position.z);
-            //Debug.LogError("cam up");
-        }
-        else if (collision == lowerCheck)
-        {
-            camera.transform.position = new Vector3(camera.transform.position.x,
-                                    camera.transform.position.y - cameraDistance, camera.transform.position.z);
-        }
-    }
+    //private void OnTriggerEnter2D(Collider2D collision) //dinh collider cua wall check
+    //{
+    //    if (collision == upperCheck)
+    //    {
+    //        camera.transform.position = new Vector3(camera.transform.position.x,
+    //                                camera.transform.position.y + cameraDistance, camera.transform.position.z);
+    //        //Debug.LogError("cam up");
+    //    }
+    //    else if (collision == lowerCheck)
+    //    {
+    //        camera.transform.position = new Vector3(camera.transform.position.x,
+    //                                camera.transform.position.y - cameraDistance, camera.transform.position.z);
+    //    }
+    //}
 
 
     private void HandleMovement()
