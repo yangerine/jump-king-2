@@ -36,6 +36,14 @@ public class PlayerMovement : MonoBehaviour
     private bool canJump = true;
     private bool damageRange = false;
 
+    private void Awake()
+    {
+        //if load then true, if not then false
+
+        var lastXpos = PlayerPrefs.GetFloat("xPos");
+        var lastYpos = PlayerPrefs.GetFloat("yPos");
+        transform.position = new Vector2(lastXpos, lastYpos);
+    }
 
     private void Update()
     {
